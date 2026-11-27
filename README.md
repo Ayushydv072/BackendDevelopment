@@ -5,6 +5,7 @@
 Repository for Backend Development coursework organized into two main folders:
 - [`LAB/`](./LAB/README.md) — Runnable hands-on lab experiments and applications.
 - [`THEORY/`](./THEORY/README.md) — Theory assignments (Assignment 1 & 2) and Unit 1–5 code files.
+- [PBL Assignment](./PBL%20Assignment.md) — Containerized FastAPI + PostgreSQL Notes API, Docker Compose, automated route testing, and GitHub Actions CI/CD ([`Ayushydv072/PBL-Assignment`](https://github.com/Ayushydv072/PBL-Assignment)).
 
 ## Repository Structure
 
@@ -69,6 +70,7 @@ BackendDevelopment/
 | **Unit 3 Code** | Middleware Pipeline + TTL Caching Server (`Node.js`) | [Unit3_Middleware_Caching_Server.js](./THEORY/Unit3_Middleware_Caching_Server.js) |
 | **Unit 4 Code** | Structured Logging + `/health` Service & Automated API Tests (`Python`) | [Unit4_Health_Logging_Service.py](./THEORY/Unit4_Health_Logging_Service.py) \| [Unit4_Automation_API_Test.py](./THEORY/Unit4_Automation_API_Test.py) |
 | **Unit 5 Code** | Real-Time Pub/Sub, Circuit Breaker, FaaS & Profiler (`Node.js`) | [Unit5_WebSocket_Microservice_Profiler.js](./THEORY/Unit5_WebSocket_Microservice_Profiler.js) |
+| **PBL Assignment** | Containerized FastAPI + PostgreSQL Notes API, Dockerfile, Docker Compose, `automationTesting.py` & GitHub Actions CI/CD | [PBL Assignment](./PBL%20Assignment.md) \| [PBL-Assignment Repo](https://github.com/Ayushydv072/PBL-Assignment) |
 
 ## Quick Folder Index
 
