@@ -189,7 +189,6 @@
         <button class="tab" data-filter="lab" type="button">Lab Experiments (11)</button>
         <button class="tab" data-filter="assignments" type="button">Theory Assignments (2)</button>
         <button class="tab" data-filter="units" type="button">Unit 1&ndash;5 Code (8)</button>
-        <button class="tab" data-filter="notes" type="button">Lab Concept Notes (11)</button>
       </div>
       <input class="search-box" id="searchInput" type="search" placeholder="Search experiments, units, files...">
     </div>
@@ -216,14 +215,6 @@
         <span>8 Runnable Code Files Viewed &amp; Browsed in Browser</span>
       </div>
       <div class="grid" id="unitsGrid"></div>
-    </section>
-
-    <section data-section="notes">
-      <div class="section-head">
-        <h2>Lab Concept Notes (<code>THEORY/Lab_Notes/</code>)</h2>
-        <span>Markdown Theory Guides Linked to Each Lab Experiment</span>
-      </div>
-      <div class="grid" id="notesGrid"></div>
     </section>
   </main>
 
@@ -447,27 +438,6 @@
       }
     ];
 
-    const NOTE_ITEMS = [
-      ['Exp 01', 'HTML5 Elements Theory', 'THEORY/Lab_Notes/Exp01_HTML5.md'],
-      ['Exp 02', 'Cascading Style Sheets Theory', 'THEORY/Lab_Notes/Exp02_CSS.md'],
-      ['Exp 03', 'Responsive Web Design Theory', 'THEORY/Lab_Notes/Exp03_Responsive_Design.md'],
-      ['Exp 04', 'Bootstrap vs Tailwind Theory', 'THEORY/Lab_Notes/Exp04_Bootstrap_Tailwind.md'],
-      ['Exp 05', 'JS Arrays, Objects & Functions', 'THEORY/Lab_Notes/Exp05_JS_Arrays_Objects_Functions.md'],
-      ['Exp 07 & 08', 'ES6, DOM & Event Propagation', 'THEORY/Lab_Notes/Exp07_08_ES6_DOM_Events.md'],
-      ['Exp 09, 10 & 11', 'AJAX, XML, JSON & jQuery', 'THEORY/Lab_Notes/Exp09_10_11_AJAX_XML_JSON_jQuery.md'],
-      ['Exp 12', 'Node.js, Express, EJS & Nodemon', 'THEORY/Lab_Notes/Exp12_Node_Express_EJS.md'],
-      ['Exp 13A', 'MongoDB & Mongoose ODM', 'THEORY/Lab_Notes/Exp13A_MongoDB_Mongoose.md'],
-      ['Exp 14', 'PostgreSQL (JSONB) vs MongoDB', 'THEORY/Lab_Notes/Exp14_PostgreSQL_vs_MongoDB.md'],
-      ['Exp 15', 'Django MVT, Admin & Templates', 'THEORY/Lab_Notes/Exp15_Django_MVT_CRUD.md']
-    ].map(([tag, title, file]) => ({
-      tag,
-      badgeType: 'code',
-      badgeText: 'Theory Note',
-      title,
-      desc: `Concept summary and takeaways for ${tag}.`,
-      links: [{ label: 'Read Note', href: `viewer.html?file=${encodeURIComponent(file)}`, cls: 'btn-primary' }]
-    }));
-
     function renderGrid(containerId, items) {
       const container = document.getElementById(containerId);
       container.replaceChildren();
@@ -510,7 +480,6 @@
     renderGrid('labGrid', LAB_ITEMS);
     renderGrid('assignmentsGrid', ASSIGNMENT_ITEMS);
     renderGrid('unitsGrid', UNIT_ITEMS);
-    renderGrid('notesGrid', NOTE_ITEMS);
 
     let activeFilter = 'all';
     const searchInput = document.getElementById('searchInput');

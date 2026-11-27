@@ -1,6 +1,6 @@
 # Backend Development Theory (`THEORY/`)
 
-This folder contains the Theory coursework for Backend Development (`CSFS3008P`): **2 Assignments**, **8 Unit Code Files (Units 1–5)**, and **Lab Concept Notes**.
+This folder contains the Theory coursework for Backend Development (`CSFS3008P`): **2 Assignments** and **8 Unit Code Files (Units 1–5)**.
 
 ## Assignments
 
