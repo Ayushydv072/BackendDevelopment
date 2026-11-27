@@ -1,5 +1,7 @@
 # Backend Development (`CSFS3008P`)
 
+- **Live Web Portal (GitHub Pages):** [https://ayushydv072.github.io/BackendDevelopment/](https://ayushydv072.github.io/BackendDevelopment/)
+
 Repository for Backend Development coursework organized into two main folders:
 - [`LAB/`](./LAB/README.md) — Runnable hands-on lab experiments and applications.
 - [`THEORY/`](./THEORY/README.md) — Theory assignments (Assignment 1 & 2), Unit 1–5 code files, and experiment concept notes.

@@ -1,0 +1,493 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Backend Development — Web Viewer</title>
+  <style>
+    :root {
+      --bg: #f4f7fb;
+      --surface: #ffffff;
+      --text: #182230;
+      --muted: #5a687c;
+      --border: #dce3ee;
+      --accent: #2563eb;
+      --code-bg: #0f172a;
+      --code-text: #e2e8f0;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', system-ui, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+    header {
+      background: #0f172a;
+      color: #fff;
+      padding: 0.9rem 1.25rem;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.75rem;
+    }
+    header a, header button {
+      color: #fff;
+      background: rgba(255,255,255,0.14);
+      border: 1px solid rgba(255,255,255,0.25);
+      padding: 0.4rem 0.8rem;
+      border-radius: 6px;
+      text-decoration: none;
+      font-size: 0.86rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    main {
+      max-width: 1150px;
+      margin: 1.25rem auto 2.5rem;
+      padding: 0 1.25rem;
+    }
+    .tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+      margin-bottom: 1rem;
+    }
+    .tab-btn {
+      padding: 0.45rem 0.8rem;
+      border-radius: 7px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      cursor: pointer;
+      font-size: 0.85rem;
+      font-weight: 600;
+    }
+    .tab-btn.active {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #fff;
+    }
+    .panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 1.25rem;
+      overflow-x: auto;
+    }
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.6rem;
+      margin-bottom: 0.85rem;
+      padding-bottom: 0.6rem;
+      border-bottom: 1px solid var(--border);
+    }
+    .code-wrap {
+      background: var(--code-bg);
+      color: var(--code-text);
+      padding: 1rem;
+      border-radius: 8px;
+      overflow-x: auto;
+      font-family: Consolas, 'Courier New', monospace;
+      font-size: 0.87rem;
+      white-space: pre;
+      line-height: 1.5;
+    }
+    .md-view h1, .md-view h2, .md-view h3 { color: #0f172a; margin-top: 1.2rem; }
+    .md-view code {
+      background: #eef2f7;
+      padding: 0.12rem 0.35rem;
+      border-radius: 4px;
+      font-family: Consolas, monospace;
+      font-size: 0.88em;
+    }
+    .md-view pre {
+      background: var(--code-bg);
+      color: var(--code-text);
+      padding: 0.9rem;
+      border-radius: 8px;
+      overflow-x: auto;
+    }
+    .md-view pre code { background: transparent; padding: 0; color: inherit; }
+    .md-view table { width: 100%; border-collapse: collapse; margin: 1rem 0; }
+    .md-view th, .md-view td { border: 1px solid var(--border); padding: 0.55rem 0.7rem; text-align: left; }
+    .md-view th { background: #edf2f8; }
+    .md-view blockquote {
+      margin: 0.75rem 0;
+      padding: 0.5rem 1rem;
+      border-left: 4px solid var(--accent);
+      background: #f8fafc;
+    }
+    iframe.preview-frame {
+      width: 100%;
+      height: 580px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background: #fff;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div>
+      <strong id="viewerTitle">Backend Development Web Viewer</strong>
+    </div>
+    <div style="display:flex;gap:0.5rem;flex-wrap:wrap;">
+      <a href="index.html">&larr; Portal Home</a>
+      <a id="rawLink" href="#" target="_blank" rel="noopener">Open Raw File</a>
+      <button id="copyBtn" type="button">Copy Source</button>
+    </div>
+  </header>
+
+  <main>
+    <div id="projectTabs" class="tabs"></div>
+    <div class="panel">
+      <div class="toolbar">
+        <span id="currentPath" style="font-weight:600;color:#475569;"></span>
+        <span id="statusText" style="font-size:0.85rem;color:#64748b;"></span>
+      </div>
+      <div id="contentArea">Loading...</div>
+    </div>
+  </main>
+
+  <script>
+    const PROJECTS = {
+      exp01: {
+        title: 'Experiment 01 — HTML5 Elements',
+        preview: 'LAB/Exp01_HTML5/index.html',
+        files: ['LAB/Exp01_HTML5/README.md', 'LAB/Exp01_HTML5/index.html', 'LAB/exp1.html']
+      },
+      exp02: {
+        title: 'Experiment 02 — Cascading Style Sheets',
+        preview: 'LAB/Exp02_CSS/index-external.html',
+        files: [
+          'LAB/Exp02_CSS/README.md',
+          'LAB/Exp02_CSS/index-external.html',
+          'LAB/Exp02_CSS/styles.css',
+          'LAB/Exp02_CSS/index-internal.html',
+          'LAB/Exp02_CSS/index-inline.html',
+          'LAB/Exp02_CSS/index-selectors.html',
+          'LAB/Exp02_CSS/index-layout.html',
+          'LAB/Exp02_CSS/index-animations.html'
+        ]
+      },
+      exp03: {
+        title: 'Experiment 03 — Responsive HTML & CSS',
+        preview: 'LAB/Exp03_Responsive_HTML_CSS/index.html',
+        files: ['LAB/Exp03_Responsive_HTML_CSS/README.md', 'LAB/Exp03_Responsive_HTML_CSS/index.html']
+      },
+      exp04: {
+        title: 'Experiment 04 — Bootstrap 5 & Tailwind CSS',
+        preview: 'LAB/Exp04_Bootstrap_Tailwind/exp04-bootstrap.html',
+        files: [
+          'LAB/Exp04_Bootstrap_Tailwind/README.md',
+          'LAB/Exp04_Bootstrap_Tailwind/exp04-bootstrap.html',
+          'LAB/Exp04_Bootstrap_Tailwind/exp04-tailwind.html'
+        ]
+      },
+      exp05: {
+        title: 'Experiment 05 — JS Arrays, Objects & Functions',
+        preview: 'LAB/Exp05_JS_Arrays_Objects_Functions/index.html',
+        files: [
+          'LAB/Exp05_JS_Arrays_Objects_Functions/README.md',
+          'LAB/Exp05_JS_Arrays_Objects_Functions/script.js',
+          'LAB/Exp05_JS_Arrays_Objects_Functions/script2.js',
+          'LAB/Exp05_JS_Arrays_Objects_Functions/library.js',
+          'LAB/Exp05_JS_Arrays_Objects_Functions/index.html'
+        ]
+      },
+      exp07_08: {
+        title: 'Experiments 07 & 08 (Combined) — ES6, DOM & Events',
+        preview: 'LAB/Exp07_08_ES6_DOM_Events/index.html',
+        files: [
+          'LAB/Exp07_08_ES6_DOM_Events/README.md',
+          'LAB/Exp07_08_ES6_DOM_Events/index.html',
+          'LAB/Exp07_08_ES6_DOM_Events/app.js',
+          'LAB/Exp07_08_ES6_DOM_Events/es6-concepts.js'
+        ]
+      },
+      exp09_11: {
+        title: 'Experiments 09, 10 & 11 (Combined) — AJAX, XML, JSON & jQuery',
+        preview: 'LAB/Exp09_10_11_AJAX_XML_JSON_jQuery/index.html',
+        files: [
+          'LAB/Exp09_10_11_AJAX_XML_JSON_jQuery/README.md',
+          'LAB/Exp09_10_11_AJAX_XML_JSON_jQuery/index.html',
+          'LAB/Exp09_10_11_AJAX_XML_JSON_jQuery/style.css',
+          'LAB/Exp09_10_11_AJAX_XML_JSON_jQuery/app.js',
+          'LAB/Exp09_10_11_AJAX_XML_JSON_jQuery/students.json',
+          'LAB/Exp09_10_11_AJAX_XML_JSON_jQuery/students.xml',
+          'LAB/Exp09_10_11_AJAX_XML_JSON_jQuery/courses.json'
+        ]
+      },
+      exp12: {
+        title: 'Experiment 12 — Node.js, Express.js & EJS Templating',
+        files: [
+          'LAB/Exp12_Node_Express_EJS/README.md',
+          'LAB/Exp12_Node_Express_EJS/package.json',
+          'LAB/Exp12_Node_Express_EJS/nodemon.json',
+          'LAB/Exp12_Node_Express_EJS/script.js',
+          'LAB/Exp12_Node_Express_EJS/app.js',
+          'LAB/Exp12_Node_Express_EJS/views/home.ejs',
+          'LAB/Exp12_Node_Express_EJS/views/users.ejs',
+          'LAB/Exp12_Node_Express_EJS/views/profile.ejs',
+          'LAB/Exp12_Node_Express_EJS/views/timetable.ejs',
+          'LAB/Exp12_Node_Express_EJS/views/register.ejs',
+          'LAB/Exp12_Node_Express_EJS/views/register-result.ejs'
+        ]
+      },
+      exp13a: {
+        title: 'Experiment 13A — Express + Mongoose User Management',
+        files: [
+          'LAB/Exp13A_Express_Mongoose_Users/README.md',
+          'LAB/Exp13A_Express_Mongoose_Users/package.json',
+          'LAB/Exp13A_Express_Mongoose_Users/server.js'
+        ]
+      },
+      exp14: {
+        title: 'Experiment 14 — PostgreSQL & MongoDB',
+        files: [
+          'LAB/Exp14_PostgreSQL_MongoDB/README.md',
+          'LAB/Exp14_PostgreSQL_MongoDB/postgres_student_management.sql',
+          'LAB/Exp14_PostgreSQL_MongoDB/mongo_student_management.js'
+        ]
+      },
+      exp15: {
+        title: 'Experiment 15 — Django To-Do Application (v2)',
+        files: [
+          'LAB/Exp15_Django_Todo/README.md',
+          'LAB/Exp15_Django_Todo/requirements.txt',
+          'LAB/Exp15_Django_Todo/manage.py',
+          'LAB/Exp15_Django_Todo/todo_project/settings.py',
+          'LAB/Exp15_Django_Todo/todo_project/urls.py',
+          'LAB/Exp15_Django_Todo/todo/models.py',
+          'LAB/Exp15_Django_Todo/todo/views.py',
+          'LAB/Exp15_Django_Todo/todo/urls.py',
+          'LAB/Exp15_Django_Todo/todo/admin.py',
+          'LAB/Exp15_Django_Todo/todo/apps.py',
+          'LAB/Exp15_Django_Todo/todo/tests.py',
+          'LAB/Exp15_Django_Todo/todo/templates/todo/base.html',
+          'LAB/Exp15_Django_Todo/todo/templates/todo/header.html',
+          'LAB/Exp15_Django_Todo/todo/templates/todo/footer.html',
+          'LAB/Exp15_Django_Todo/todo/templates/todo/task_list.html',
+          'LAB/Exp15_Django_Todo/todo/templates/todo/add_task.html',
+          'LAB/Exp15_Django_Todo/todo/static/todo/css/style.css',
+          'LAB/Exp15_Django_Todo/todo/static/todo/js/app.js'
+        ]
+      },
+      assignment1: {
+        title: 'Theory Assignment 1 — LocalStorage Notes App',
+        preview: 'THEORY/Assignment_1_Notes_App/index.html',
+        files: [
+          'THEORY/Assignment_1_Notes_App/README.md',
+          'THEORY/Assignment_1_Notes_App/index.html',
+          'THEORY/Assignment_1_Notes_App/style.css',
+          'THEORY/Assignment_1_Notes_App/app.js'
+        ]
+      }
+    };
+
+    const viewerTitle = document.getElementById('viewerTitle');
+    const projectTabs = document.getElementById('projectTabs');
+    const currentPathEl = document.getElementById('currentPath');
+    const statusText = document.getElementById('statusText');
+    const contentArea = document.getElementById('contentArea');
+    const rawLink = document.getElementById('rawLink');
+    const copyBtn = document.getElementById('copyBtn');
+
+    let latestRawText = '';
+
+    function esc(s) {
+      return s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+    }
+
+    function resolveRelativePath(baseFile, target) {
+      if (/^(https?:|mailto:|#)/i.test(target)) return null;
+      const baseParts = baseFile.split('/').slice(0, -1);
+      target.split('/').forEach((part) => {
+        if (!part || part === '.') return;
+        if (part === '..') baseParts.pop();
+        else baseParts.push(part);
+      });
+      return baseParts.join('/');
+    }
+
+    function formatInline(text, baseFile) {
+      let out = esc(text);
+      out = out.replace(/`([^`]+)`/g, '<code>$1</code>');
+      out = out.replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>');
+      out = out.replace(/\*([^*]+)\*/g, '<em>$1</em>');
+      out = out.replace(/\[([^\]]+)\]\(([^)]+)\)/g, (_, label, href) => {
+        const cleanHref = href.replace(/&amp;/g, '&');
+        if (/^https?:/i.test(cleanHref)) {
+          return `<a href="${esc(cleanHref)}" target="_blank" rel="noopener">${label}</a>`;
+        }
+        const resolved = resolveRelativePath(baseFile, decodeURIComponent(cleanHref));
+        if (!resolved) return label;
+        if (/\.html$/i.test(resolved)) {
+          return `<a href="${encodeURI(resolved)}">${label}</a>`;
+        }
+        return `<a href="viewer.html?file=${encodeURIComponent(resolved)}">${label}</a>`;
+      });
+      return out;
+    }
+
+    function renderMarkdown(md, baseFile) {
+      const lines = md.replace(/\r\n/g, '\n').split('\n');
+      let html = '';
+      let inCode = false;
+      let codeBuf = [];
+      let inList = false;
+      let tableRows = [];
+
+      const flushList = () => {
+        if (inList) { html += '</ul>'; inList = false; }
+      };
+      const flushTable = () => {
+        if (!tableRows.length) return;
+        const rows = tableRows.filter((r) => !/^\s*\|?[\s:-]+\|/.test(r));
+        if (rows.length) {
+          html += '<table><thead><tr>' +
+            rows[0].split('|').filter((_, i, a) => !(i === 0 && a[0] === '') && !(i === a.length - 1 && a[a.length - 1] === ''))
+              .map((c) => `<th>${formatInline(c.trim(), baseFile)}</th>`).join('') +
+            '</tr></thead><tbody>';
+          rows.slice(1).forEach((r) => {
+            const cells = r.split('|').filter((_, i, a) => !(i === 0 && a[0] === '') && !(i === a.length - 1 && a[a.length - 1] === ''));
+            html += '<tr>' + cells.map((c) => `<td>${formatInline(c.trim(), baseFile)}</td>`).join('') + '</tr>';
+          });
+          html += '</tbody></table>';
+        }
+        tableRows = [];
+      };
+
+      for (const line of lines) {
+        if (line.trim().startsWith('```')) {
+          flushList(); flushTable();
+          if (!inCode) {
+            inCode = true;
+            codeBuf = [];
+          } else {
+            html += `<pre><code>${esc(codeBuf.join('\n'))}</code></pre>`;
+            inCode = false;
+          }
+          continue;
+        }
+        if (inCode) { codeBuf.push(line); continue; }
+
+        if (/^\s*\|/.test(line)) {
+          flushList();
+          tableRows.push(line);
+          continue;
+        }
+        flushTable();
+
+        if (/^---+$/.test(line.trim())) { flushList(); html += '<hr>'; continue; }
+        const h = line.match(/^(#{1,4})\s+(.*)$/);
+        if (h) {
+          flushList();
+          const lvl = h[1].length;
+          html += `<h${lvl}>${formatInline(h[2], baseFile)}</h${lvl}>`;
+          continue;
+        }
+        const bq = line.match(/^>\s?(.*)$/);
+        if (bq) { flushList(); html += `<blockquote>${formatInline(bq[1], baseFile)}</blockquote>`; continue; }
+
+        const li = line.match(/^\s*[-*]\s+(.*)$/) || line.match(/^\s*\d+\.\s+(.*)$/);
+        if (li) {
+          if (!inList) { html += '<ul>'; inList = true; }
+          html += `<li>${formatInline(li[1], baseFile)}</li>`;
+          continue;
+        }
+        flushList();
+        if (line.trim() === '') continue;
+        html += `<p>${formatInline(line, baseFile)}</p>`;
+      }
+      flushList(); flushTable();
+      if (inCode) html += `<pre><code>${esc(codeBuf.join('\n'))}</code></pre>`;
+      return `<div class="md-view">${html}</div>`;
+    }
+
+    async function loadFile(filePath) {
+      currentPathEl.textContent = filePath;
+      rawLink.href = encodeURI(filePath);
+      statusText.textContent = 'Loading...';
+      try {
+        const res = await fetch(encodeURI(filePath));
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        const text = await res.text();
+        latestRawText = text;
+        statusText.textContent = `${text.split('\n').length} lines`;
+        if (/\.md$/i.test(filePath)) {
+          contentArea.innerHTML = renderMarkdown(text, filePath);
+        } else {
+          contentArea.innerHTML = `<pre class="code-wrap">${esc(text)}</pre>`;
+        }
+      } catch (err) {
+        statusText.textContent = 'Failed';
+        contentArea.textContent = `Could not load ${filePath}: ${err.message}`;
+      }
+    }
+
+    function showLivePreview(previewPath) {
+      currentPathEl.textContent = `Live Preview: ${previewPath}`;
+      rawLink.href = encodeURI(previewPath);
+      latestRawText = '';
+      statusText.textContent = 'Interactive Webpage';
+      contentArea.innerHTML = `<iframe class="preview-frame" src="${encodeURI(previewPath)}" title="Live Preview"></iframe>`;
+    }
+
+    copyBtn.addEventListener('click', async () => {
+      if (!latestRawText) return;
+      await navigator.clipboard.writeText(latestRawText);
+      copyBtn.textContent = 'Copied!';
+      setTimeout(() => { copyBtn.textContent = 'Copy Source'; }, 1200);
+    });
+
+    const params = new URLSearchParams(location.search);
+    const projectKey = params.get('project');
+    const fileParam = params.get('file');
+
+    if (projectKey && PROJECTS[projectKey]) {
+      const proj = PROJECTS[projectKey];
+      viewerTitle.textContent = proj.title;
+      document.title = proj.title;
+
+      const tabs = [];
+      if (proj.preview) {
+        tabs.push({ label: 'Live Webpage Preview', type: 'preview', target: proj.preview });
+      }
+      proj.files.forEach((f) => {
+        const shortName = f.split('/').slice(-1)[0];
+        tabs.push({ label: shortName, type: 'file', target: f });
+      });
+
+      tabs.forEach((t, idx) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = `tab-btn${idx === 0 ? ' active' : ''}`;
+        btn.textContent = t.label;
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('.tab-btn').forEach((b) => b.classList.remove('active'));
+          btn.classList.add('active');
+          if (t.type === 'preview') showLivePreview(t.target);
+          else loadFile(t.target);
+        });
+        projectTabs.appendChild(btn);
+      });
+
+      if (tabs[0].type === 'preview') showLivePreview(tabs[0].target);
+      else loadFile(tabs[0].target);
+    } else if (fileParam) {
+      viewerTitle.textContent = fileParam;
+      document.title = fileParam;
+      loadFile(fileParam);
+    } else {
+      loadFile('README.md');
+    }
+  </script>
+</body>
+</html>

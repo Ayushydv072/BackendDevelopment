@@ -1,0 +1,557 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Backend Development Portal — CSFS3008P</title>
+  <style>
+    :root {
+      --bg: #f4f7fb;
+      --surface: #ffffff;
+      --text: #182230;
+      --muted: #5a687c;
+      --border: #dce3ee;
+      --accent: #2563eb;
+      --accent-soft: #e8f0fe;
+      --green: #0f766e;
+      --green-soft: #e6f7f5;
+      --shadow: 0 4px 18px rgba(15, 23, 42, 0.06);
+    }
+    body.dark {
+      --bg: #0d1117;
+      --surface: #161b22;
+      --text: #e6edf3;
+      --muted: #8b949e;
+      --border: #30363d;
+      --accent: #58a6ff;
+      --accent-soft: rgba(88, 166, 255, 0.14);
+      --green: #3fb950;
+      --green-soft: rgba(63, 185, 80, 0.14);
+      --shadow: 0 4px 18px rgba(0, 0, 0, 0.35);
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+    }
+    header {
+      background: linear-gradient(135deg, #0f172a, #1d4ed8);
+      color: #fff;
+      padding: 2rem 1.25rem;
+    }
+    .header-inner {
+      max-width: 1180px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+    }
+    header h1 { margin: 0; font-size: 1.85rem; }
+    header p { margin: 0.35rem 0 0; opacity: 0.9; font-size: 0.96rem; }
+    .header-actions { display: flex; flex-wrap: wrap; gap: 0.6rem; align-items: center; }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      padding: 0.5rem 0.85rem;
+      border-radius: 7px;
+      font-size: 0.86rem;
+      font-weight: 600;
+      text-decoration: none;
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: opacity 0.15s, transform 0.1s;
+    }
+    .btn:hover { opacity: 0.92; }
+    .btn-primary { background: var(--accent); color: #fff; }
+    .btn-live { background: var(--green); color: #fff; }
+    .btn-outline { background: transparent; color: var(--text); border-color: var(--border); }
+    .btn-header { background: rgba(255,255,255,0.16); color: #fff; border-color: rgba(255,255,255,0.28); }
+    main {
+      max-width: 1180px;
+      margin: 1.5rem auto 3rem;
+      padding: 0 1.25rem;
+    }
+    .controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 1.5rem;
+    }
+    .tabs { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+    .tab {
+      padding: 0.48rem 0.9rem;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-weight: 600;
+      font-size: 0.86rem;
+      cursor: pointer;
+    }
+    .tab.active {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #fff;
+    }
+    .search-box {
+      padding: 0.55rem 0.9rem;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      min-width: 240px;
+      font: inherit;
+    }
+    section { margin-bottom: 2.25rem; }
+    .section-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      border-bottom: 2px solid var(--border);
+      padding-bottom: 0.45rem;
+      margin-bottom: 1rem;
+    }
+    .section-head h2 { margin: 0; font-size: 1.3rem; }
+    .section-head span { color: var(--muted); font-size: 0.88rem; }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+      gap: 1rem;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.1rem;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 0.8rem;
+    }
+    .card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.5rem;
+    }
+    .badge {
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 0.2rem 0.55rem;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+    .badge.live { background: var(--green-soft); color: var(--green); }
+    .card h3 { margin: 0.35rem 0 0.25rem; font-size: 1.04rem; }
+    .card p { margin: 0; color: var(--muted); font-size: 0.88rem; }
+    .card-actions { display: flex; flex-wrap: wrap; gap: 0.45rem; }
+    footer {
+      text-align: center;
+      padding: 1.5rem;
+      color: var(--muted);
+      border-top: 1px solid var(--border);
+      font-size: 0.88rem;
+    }
+    .hidden { display: none !important; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="header-inner">
+      <div>
+        <h1>Backend Development Web Portal</h1>
+        <p>CSFS3008P &bull; Ayush Yadav &bull; Live Lab Experiments, Theory Assignments &amp; Unit 1&ndash;5 Code</p>
+      </div>
+      <div class="header-actions">
+        <a class="btn btn-header" href="viewer.html?file=README.md">Repo README</a>
+        <a class="btn btn-header" href="viewer.html?file=LAB/README.md">Lab README</a>
+        <a class="btn btn-header" href="viewer.html?file=THEORY/README.md">Theory README</a>
+        <a class="btn btn-header" href="https://github.com/Ayushydv072/BackendDevelopment" target="_blank" rel="noopener">GitHub Repo</a>
+        <button class="btn btn-header" id="themeBtn" type="button">Dark Mode</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <div class="controls">
+      <div class="tabs" role="tablist">
+        <button class="tab active" data-filter="all" type="button">All Sections</button>
+        <button class="tab" data-filter="lab" type="button">Lab Experiments (11)</button>
+        <button class="tab" data-filter="assignments" type="button">Theory Assignments (2)</button>
+        <button class="tab" data-filter="units" type="button">Unit 1&ndash;5 Code (8)</button>
+        <button class="tab" data-filter="notes" type="button">Lab Concept Notes (11)</button>
+      </div>
+      <input class="search-box" id="searchInput" type="search" placeholder="Search experiments, units, files...">
+    </div>
+
+    <section data-section="lab">
+      <div class="section-head">
+        <h2>Lab Experiments (<code>LAB/</code>)</h2>
+        <span>Experiments 1, 2, 3, 4, 5, 7&amp;8, 9&ndash;11, 12, 13A, 14, 15</span>
+      </div>
+      <div class="grid" id="labGrid"></div>
+    </section>
+
+    <section data-section="assignments">
+      <div class="section-head">
+        <h2>Theory Assignments (<code>THEORY/</code>)</h2>
+        <span>Assignment 1 (Notes App) &amp; Assignment 2 (PostgreSQL JSONB vs MongoDB)</span>
+      </div>
+      <div class="grid" id="assignmentsGrid"></div>
+    </section>
+
+    <section data-section="units">
+      <div class="section-head">
+        <h2>Theory Unit Code Files (Units 1&ndash;5)</h2>
+        <span>8 Runnable Code Files Viewed &amp; Browsed in Browser</span>
+      </div>
+      <div class="grid" id="unitsGrid"></div>
+    </section>
+
+    <section data-section="notes">
+      <div class="section-head">
+        <h2>Lab Concept Notes (<code>THEORY/Lab_Notes/</code>)</h2>
+        <span>Markdown Theory Guides Linked to Each Lab Experiment</span>
+      </div>
+      <div class="grid" id="notesGrid"></div>
+    </section>
+  </main>
+
+  <footer>
+    Hosted on GitHub Pages &bull; <a href="viewer.html?file=README.md">View Root README.md</a>
+  </footer>
+
+  <script>
+    const LAB_ITEMS = [
+      {
+        tag: 'Exp 01',
+        badgeType: 'live',
+        badgeText: 'Live Webpage',
+        title: 'HTML5 All Elements',
+        desc: 'Semantic HTML5, forms, multimedia, tables, lists, <details>, <datalist>, and <dialog>, plus original exp1.html.',
+        links: [
+          { label: 'Open HTML5 Lab', href: 'LAB/Exp01_HTML5/index.html', cls: 'btn-live' },
+          { label: 'Open exp1.html', href: 'LAB/exp1.html', cls: 'btn-outline' },
+          { label: 'View Files', href: 'viewer.html?project=exp01', cls: 'btn-primary' }
+        ]
+      },
+      {
+        tag: 'Exp 02',
+        badgeType: 'live',
+        badgeText: '6 Live Pages',
+        title: 'Cascading Style Sheets (CSS)',
+        desc: 'External, Internal, Inline CSS, 11 Selectors, Flexbox & Grid with Dark Mode, and Keyframe Animations.',
+        links: [
+          { label: 'External CSS', href: 'LAB/Exp02_CSS/index-external.html', cls: 'btn-live' },
+          { label: 'Layout', href: 'LAB/Exp02_CSS/index-layout.html', cls: 'btn-outline' },
+          { label: 'Animations', href: 'LAB/Exp02_CSS/index-animations.html', cls: 'btn-outline' },
+          { label: 'All 6 + Code', href: 'viewer.html?project=exp02', cls: 'btn-primary' }
+        ]
+      },
+      {
+        tag: 'Exp 03',
+        badgeType: 'live',
+        badgeText: 'Live Webpage',
+        title: 'Responsive Web Page (HTML & CSS)',
+        desc: '4/3/2/1-column CSS Grid breakpoints, Flexbox navbar, responsive image, and OS dark mode query.',
+        links: [
+          { label: 'Open Live Page', href: 'LAB/Exp03_Responsive_HTML_CSS/index.html', cls: 'btn-live' },
+          { label: 'View Code', href: 'viewer.html?project=exp03', cls: 'btn-primary' }
+        ]
+      },
+      {
+        tag: 'Exp 04',
+        badgeType: 'live',
+        badgeText: '2 Live Pages',
+        title: 'Bootstrap 5 & Tailwind CSS',
+        desc: 'Side-by-side responsive hero, 3-card services grid, and contact form built with Bootstrap 5 and Tailwind.',
+        links: [
+          { label: 'Open Bootstrap', href: 'LAB/Exp04_Bootstrap_Tailwind/exp04-bootstrap.html', cls: 'btn-live' },
+          { label: 'Open Tailwind', href: 'LAB/Exp04_Bootstrap_Tailwind/exp04-tailwind.html', cls: 'btn-live' },
+          { label: 'Compare & Code', href: 'viewer.html?project=exp04', cls: 'btn-primary' }
+        ]
+      },
+      {
+        tag: 'Exp 05',
+        badgeType: 'live',
+        badgeText: 'Live JS + Node',
+        title: 'JS Arrays, Objects & Functions',
+        desc: 'Interactive webpage showing script.js, script2.js output plus the PBL Library addBook/findBook utility.',
+        links: [
+          { label: 'Open Live Runner', href: 'LAB/Exp05_JS_Arrays_Objects_Functions/index.html', cls: 'btn-live' },
+          { label: 'View Code', href: 'viewer.html?project=exp05', cls: 'btn-primary' }
+        ]
+      },
+      {
+        tag: 'Exp 07 & 08',
+        badgeType: 'live',
+        badgeText: 'Combined Live App',
+        title: 'ES6, DOM Manipulation & Events',
+        desc: 'Combined experiment: interactive ES6 To-Do app with class, spread, dataset, and event delegation.',
+        links: [
+          { label: 'Open To-Do App', href: 'LAB/Exp07_08_ES6_DOM_Events/index.html', cls: 'btn-live' },
+          { label: 'View All Code', href: 'viewer.html?project=exp07_08', cls: 'btn-primary' }
+        ]
+      },
+      {
+        tag: 'Exp 09, 10 & 11',
+        badgeType: 'live',
+        badgeText: 'Combined Live App',
+        title: 'AJAX, XML, JSON & jQuery',
+        desc: 'Combined experiment: asynchronous student & course directory using jQuery $.ajax, Fetch + DOMParser, and live search.',
+        links: [
+          { label: 'Open Directory App', href: 'LAB/Exp09_10_11_AJAX_XML_JSON_jQuery/index.html', cls: 'btn-live' },
+          { label: 'View Data & Code', href: 'viewer.html?project=exp09_11', cls: 'btn-primary' }
+        ]
+      },
+      {
+        tag: 'Exp 12',
+        badgeType: 'code',
+        badgeText: 'Node + Express + EJS',
+        title: 'Node.js, Express.js & EJS Templating',
+        desc: 'Express server with route/query params, calculator API, student API, 6 EJS templates, and Nodemon config.',
+        links: [
+          { label: 'Explore Project & Code', href: 'viewer.html?project=exp12', cls: 'btn-primary' }
+        ]
+      },
+      {
+        tag: 'Exp 13A',
+        badgeType: 'code',
+        badgeText: 'Express + Mongoose',
+        title: 'MongoDB User Registration & Login',
+        desc: 'Mongoose User schema/model with /signup, /login, /users routes and duplicate-key error handling.',
+        links: [
+          { label: 'Explore Project & Code', href: 'viewer.html?project=exp13a', cls: 'btn-primary' }
+        ]
+      },
+      {
+        tag: 'Exp 14',
+        badgeType: 'code',
+        badgeText: 'PostgreSQL + MongoDB',
+        title: 'Relational vs Document Databases',
+        desc: 'student_management SQL + JSONB + GIN index script, mongosh equivalent script, and comparison table.',
+        links: [
+          { label: 'Explore SQL & MongoDB', href: 'viewer.html?project=exp14', cls: 'btn-primary' }
+        ]
+      },
+      {
+        tag: 'Exp 15',
+        badgeType: 'code',
+        badgeText: 'Django MVT App',
+        title: 'Django To-Do Application (v2)',
+        desc: 'Task model, @require_POST CRUD views, customized TaskAdmin, base/header/footer templates, and static CSS/JS/logo.',
+        links: [
+          { label: 'Explore Django Project', href: 'viewer.html?project=exp15', cls: 'btn-primary' }
+        ]
+      }
+    ];
+
+    const ASSIGNMENT_ITEMS = [
+      {
+        tag: 'Assignment 1',
+        badgeType: 'live',
+        badgeText: 'Live Web App',
+        title: 'LocalStorage Notes App (Unit 1 L07)',
+        desc: 'Full frontend Notes/Todo app with localStorage CRUD, timestamps, search, categories, JSON import/export, and dark mode.',
+        links: [
+          { label: 'Open Live Notes App', href: 'THEORY/Assignment_1_Notes_App/index.html', cls: 'btn-live' },
+          { label: 'View Code', href: 'viewer.html?project=assignment1', cls: 'btn-primary' }
+        ]
+      },
+      {
+        tag: 'Assignment 2',
+        badgeType: 'code',
+        badgeText: 'Markdown + SQL + Mongo',
+        title: 'PostgreSQL JSONB (SQL + NoSQL) vs MongoDB',
+        desc: 'Part A conceptual answers (5 questions) and Part B Product Catalog SQL/JSONB, GIN index, and mongosh queries.',
+        links: [
+          { label: 'Read Formatted Webpage', href: 'viewer.html?file=THEORY/Assignment%202%20PostgreSQL%20JSONB%20vs%20MongoDB.md', cls: 'btn-primary' }
+        ]
+      }
+    ];
+
+    const UNIT_ITEMS = [
+      {
+        tag: 'Unit 1',
+        badgeType: 'code',
+        badgeText: 'Node.js HTTP',
+        title: 'HTTP, Cookies, Sessions & SSR Server',
+        desc: 'Built-in Node.js http server with cookie parsing, in-memory session tracking, JSON login, and SSR HTML.',
+        links: [{ label: 'View Code', href: 'viewer.html?file=THEORY/Unit1_HTTP_Session_Server.js', cls: 'btn-primary' }]
+      },
+      {
+        tag: 'Unit 1',
+        badgeType: 'code',
+        badgeText: 'Python FastAPI',
+        title: 'RESTful APIs with FastAPI & Pydantic',
+        desc: 'Student CRUD REST API with Pydantic field validation, OpenAPI schema, and 201/204/404 status handling.',
+        links: [{ label: 'View Code', href: 'viewer.html?file=THEORY/Unit1_FastAPI_REST.py', cls: 'btn-primary' }]
+      },
+      {
+        tag: 'Unit 2',
+        badgeType: 'code',
+        badgeText: 'PostgreSQL SQL',
+        title: '3NF Schema, CRUD & Query Optimization',
+        desc: 'Normalized departments, students, courses, enrollments schema with joins, indexes, and EXPLAIN ANALYZE.',
+        links: [{ label: 'View SQL', href: 'viewer.html?file=THEORY/Unit2_Schema_CRUD_Queries.sql', cls: 'btn-primary' }]
+      },
+      {
+        tag: 'Unit 2',
+        badgeType: 'code',
+        badgeText: 'Node.js Security',
+        title: 'Versioned REST API, HMAC Token & RBAC',
+        desc: '/api/v1 authentication, timing-safe HMAC-SHA256 verification, and admin/student role authorization.',
+        links: [{ label: 'View Code', href: 'viewer.html?file=THEORY/Unit2_Auth_RBAC_API.js', cls: 'btn-primary' }]
+      },
+      {
+        tag: 'Unit 3',
+        badgeType: 'code',
+        badgeText: 'Node.js Middleware',
+        title: 'Middleware Pipeline & TTL Caching',
+        desc: 'Request logger, TTL cache middleware (X-Cache: HIT/MISS), third-party simulation, and error handler.',
+        links: [{ label: 'View Code', href: 'viewer.html?file=THEORY/Unit3_Middleware_Caching_Server.js', cls: 'btn-primary' }]
+      },
+      {
+        tag: 'Unit 4',
+        badgeType: 'code',
+        badgeText: 'Python Service',
+        title: 'Structured JSON Logging & /health API',
+        desc: 'Container-ready Python HTTP service emitting structured JSON logs with /health and /students endpoints.',
+        links: [{ label: 'View Code', href: 'viewer.html?file=THEORY/Unit4_Health_Logging_Service.py', cls: 'btn-primary' }]
+      },
+      {
+        tag: 'Unit 4',
+        badgeType: 'code',
+        badgeText: 'Python Unittest',
+        title: 'Automated Backend API Test Suite',
+        desc: 'CI/CD API integration tests verifying /, /health, POST/GET /students, and 404 responses.',
+        links: [{ label: 'View Code', href: 'viewer.html?file=THEORY/Unit4_Automation_API_Test.py', cls: 'btn-primary' }]
+      },
+      {
+        tag: 'Unit 5',
+        badgeType: 'code',
+        badgeText: 'Node.js Architecture',
+        title: 'Real-Time Pub/Sub, Circuit Breaker & Profiler',
+        desc: 'EventEmitter real-time channel, microservice circuit breaker, serverless handler, and perf_hooks benchmark.',
+        links: [{ label: 'View Code', href: 'viewer.html?file=THEORY/Unit5_WebSocket_Microservice_Profiler.js', cls: 'btn-primary' }]
+      }
+    ];
+
+    const NOTE_ITEMS = [
+      ['Exp 01', 'HTML5 Elements Theory', 'THEORY/Lab_Notes/Exp01_HTML5.md'],
+      ['Exp 02', 'Cascading Style Sheets Theory', 'THEORY/Lab_Notes/Exp02_CSS.md'],
+      ['Exp 03', 'Responsive Web Design Theory', 'THEORY/Lab_Notes/Exp03_Responsive_Design.md'],
+      ['Exp 04', 'Bootstrap vs Tailwind Theory', 'THEORY/Lab_Notes/Exp04_Bootstrap_Tailwind.md'],
+      ['Exp 05', 'JS Arrays, Objects & Functions', 'THEORY/Lab_Notes/Exp05_JS_Arrays_Objects_Functions.md'],
+      ['Exp 07 & 08', 'ES6, DOM & Event Propagation', 'THEORY/Lab_Notes/Exp07_08_ES6_DOM_Events.md'],
+      ['Exp 09, 10 & 11', 'AJAX, XML, JSON & jQuery', 'THEORY/Lab_Notes/Exp09_10_11_AJAX_XML_JSON_jQuery.md'],
+      ['Exp 12', 'Node.js, Express, EJS & Nodemon', 'THEORY/Lab_Notes/Exp12_Node_Express_EJS.md'],
+      ['Exp 13A', 'MongoDB & Mongoose ODM', 'THEORY/Lab_Notes/Exp13A_MongoDB_Mongoose.md'],
+      ['Exp 14', 'PostgreSQL (JSONB) vs MongoDB', 'THEORY/Lab_Notes/Exp14_PostgreSQL_vs_MongoDB.md'],
+      ['Exp 15', 'Django MVT, Admin & Templates', 'THEORY/Lab_Notes/Exp15_Django_MVT_CRUD.md']
+    ].map(([tag, title, file]) => ({
+      tag,
+      badgeType: 'code',
+      badgeText: 'Theory Note',
+      title,
+      desc: `Concept summary and takeaways for ${tag}.`,
+      links: [{ label: 'Read Note', href: `viewer.html?file=${encodeURIComponent(file)}`, cls: 'btn-primary' }]
+    }));
+
+    function renderGrid(containerId, items) {
+      const container = document.getElementById(containerId);
+      container.replaceChildren();
+      items.forEach((item) => {
+        const card = document.createElement('article');
+        card.className = 'card';
+        card.dataset.search = `${item.tag} ${item.title} ${item.desc} ${item.badgeText}`.toLowerCase();
+
+        const top = document.createElement('div');
+        top.className = 'card-top';
+        const tagSpan = document.createElement('strong');
+        tagSpan.textContent = item.tag;
+        const badge = document.createElement('span');
+        badge.className = `badge${item.badgeType === 'live' ? ' live' : ''}`;
+        badge.textContent = item.badgeText;
+        top.append(tagSpan, badge);
+
+        const body = document.createElement('div');
+        const h3 = document.createElement('h3');
+        h3.textContent = item.title;
+        const p = document.createElement('p');
+        p.textContent = item.desc;
+        body.append(h3, p);
+
+        const actions = document.createElement('div');
+        actions.className = 'card-actions';
+        item.links.forEach((lnk) => {
+          const a = document.createElement('a');
+          a.className = `btn ${lnk.cls}`;
+          a.href = lnk.href;
+          a.textContent = lnk.label;
+          actions.appendChild(a);
+        });
+
+        card.append(top, body, actions);
+        container.appendChild(card);
+      });
+    }
+
+    renderGrid('labGrid', LAB_ITEMS);
+    renderGrid('assignmentsGrid', ASSIGNMENT_ITEMS);
+    renderGrid('unitsGrid', UNIT_ITEMS);
+    renderGrid('notesGrid', NOTE_ITEMS);
+
+    let activeFilter = 'all';
+    const searchInput = document.getElementById('searchInput');
+
+    function applyFilters() {
+      const q = searchInput.value.trim().toLowerCase();
+      document.querySelectorAll('main > section[data-section]').forEach((sec) => {
+        const matchSection = activeFilter === 'all' || sec.dataset.section === activeFilter;
+        let visibleCount = 0;
+        sec.querySelectorAll('.card').forEach((card) => {
+          const matchSearch = !q || card.dataset.search.includes(q);
+          const show = matchSection && matchSearch;
+          card.classList.toggle('hidden', !show);
+          if (show) visibleCount += 1;
+        });
+        sec.classList.toggle('hidden', !matchSection || visibleCount === 0);
+      });
+    }
+
+    document.querySelectorAll('.tab').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.tab').forEach((b) => b.classList.remove('active'));
+        btn.classList.add('active');
+        activeFilter = btn.dataset.filter;
+        applyFilters();
+      });
+    });
+
+    searchInput.addEventListener('input', applyFilters);
+
+    const themeBtn = document.getElementById('themeBtn');
+    function syncTheme(dark) {
+      document.body.classList.toggle('dark', dark);
+      themeBtn.textContent = dark ? 'Light Mode' : 'Dark Mode';
+    }
+    syncTheme(localStorage.getItem('portal_theme') === 'dark');
+    themeBtn.addEventListener('click', () => {
+      const dark = !document.body.classList.contains('dark');
+      localStorage.setItem('portal_theme', dark ? 'dark' : 'light');
+      syncTheme(dark);
+    });
+  </script>
+</body>
+</html>
