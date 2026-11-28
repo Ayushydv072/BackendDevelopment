@@ -1,0 +1,12 @@
+{
+  "name": "end-exam-docker-notes-app",
+  "version": "1.0.0",
+  "description": "Final Exam Task: Containerized Notes Application (based on Assignment 1) with persistent JSON volume storage",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "express": "^4.21.2"
+  }
+}

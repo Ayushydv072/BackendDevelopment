@@ -28,7 +28,8 @@ BackendDevelopment/
 │   ├── Exp12_Node_Express_EJS/
 │   ├── Exp13A_Express_Mongoose_Users/
 │   ├── Exp14_PostgreSQL_MongoDB/
-│   └── Exp15_Django_Todo/
+│   ├── Exp15_Django_Todo/
+│   └── END_EXAM_Docker_Notes_App/
 └── THEORY/
     ├── README.md
     ├── Assignment_1_Notes_App/
@@ -58,6 +59,7 @@ BackendDevelopment/
 | **13A** | Express + Mongoose User Registration & Login System | [Lab Exp 13A](./LAB/Exp13A_Express_Mongoose_Users/README.md) |
 | **14** | Relational vs Document Databases (PostgreSQL & MongoDB) | [Lab Exp 14](./LAB/Exp14_PostgreSQL_MongoDB/README.md) |
 | **15** | Django To-Do Application (CRUD, Admin, Templates, Static Files) | [Lab Exp 15](./LAB/Exp15_Django_Todo/README.md) |
+| **END EXAM** | Containerized Notes Application (Docker + Volume Persistence) | [End Exam Docker Notes App](./LAB/END_EXAM_Docker_Notes_App/README.md) |
 
 ## Theory Assignments & Unit Code Routing (`THEORY/`)
 

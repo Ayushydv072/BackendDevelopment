@@ -186,7 +186,7 @@
     <div class="controls">
       <div class="tabs" role="tablist">
         <button class="tab active" data-filter="all" type="button">All Sections</button>
-        <button class="tab" data-filter="lab" type="button">Lab Experiments (11)</button>
+        <button class="tab" data-filter="lab" type="button">Lab Experiments (12)</button>
         <button class="tab" data-filter="assignments" type="button">Theory Assignments (2)</button>
         <button class="tab" data-filter="units" type="button">Unit 1&ndash;5 Code (8)</button>
       </div>
@@ -196,7 +196,7 @@
     <section data-section="lab">
       <div class="section-head">
         <h2>Lab Experiments (<code>LAB/</code>)</h2>
-        <span>Experiments 1, 2, 3, 4, 5, 7&amp;8, 9&ndash;11, 12, 13A, 14, 15</span>
+        <span>Experiments 1, 2, 3, 4, 5, 7&amp;8, 9&ndash;11, 12, 13A, 14, 15 &amp; END EXAM</span>
       </div>
       <div class="grid" id="labGrid"></div>
     </section>
@@ -343,6 +343,17 @@
         desc: 'Task model, @require_POST CRUD views, customized TaskAdmin, base/header/footer templates, and static CSS/JS/logo.',
         links: [
           { label: 'Explore Django Project', href: 'viewer.html?project=exp15', cls: 'btn-primary' }
+        ]
+      },
+      {
+        tag: 'END EXAM',
+        badgeType: 'live',
+        badgeText: 'Docker + Notes App',
+        title: 'Containerized Notes App (Assignment 1)',
+        desc: 'Assignment 1 Notes App packaged with Express JSON API (/app/data volume), Dockerfile, .dockerignore, and docker-data/.',
+        links: [
+          { label: 'Open Notes Preview', href: 'LAB/END_EXAM_Docker_Notes_App/public/index.html', cls: 'btn-live' },
+          { label: 'Explore Docker Project', href: 'viewer.html?project=endexam', cls: 'btn-primary' }
         ]
       }
     ];

@@ -1,0 +1,10 @@
+[
+  {
+    "id": 1732700000001,
+    "text": "Sample persisted note stored inside docker-data/notes.json",
+    "category": "Study",
+    "completed": false,
+    "createdAt": "2026-11-28T07:55:00.000Z",
+    "updatedAt": null
+  }
+]
