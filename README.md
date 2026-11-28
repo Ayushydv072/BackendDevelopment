@@ -76,3 +76,12 @@ BackendDevelopment/
 
 - Open [LAB/README.md](./LAB/README.md) for setup commands and entry points for all lab implementations.
 - Open [THEORY/README.md](./THEORY/README.md) for assignments, unit code files, and theory guides.
+
+- ### 4. PBL TASK 
+     PBL Assignment - DockerAPI (Containerized FastAPI Service)
+
+A containerized Student Management API built with FastAPI, tested automatically with pytest, and deployed through a GitHub Actions CI/CD pipeline to Docker Hub.
+
+- *Repository:* [Ayushydv072/PBL-Assignment](https://github.com/Ayushydv072/PBL-Assignment)
+- *Docker Hub Image:* [ayushydv072/notes-fastapi-app](https://hub.docker.com/r/ayushydv072/notes-fastapi-app)
+- *Live Hosted URL:* [Student Management API](https://pbl-assignment.onrender.com/)
